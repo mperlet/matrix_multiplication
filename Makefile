@@ -19,3 +19,7 @@ thread2:
 
 mpi:
 		mpicc $(TUNE) $(CFLAGS) -o bin/mpi $(LIBS) src/mpi.c
+
+test:
+		$(CC) $(TUNE) $(CFLAGS) -Isrc -o bin/test_matrix $(LIBS) tests/test_matrix.c
+		./bin/test_matrix

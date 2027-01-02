@@ -29,13 +29,7 @@ int main(int argc, char **argv)
         result_matrix->mat_data[i]=calloc(result_matrix->cols, sizeof(double));
 
     // calculate the result matrix sequential
-    for (int i = 0; i < result_matrix->rows; i++) {
-        for (int j = 0; j < result_matrix->cols; j++) {
-            for (int k = 0; k < m_1->cols; k++) {
-                result_matrix->mat_data[i][j] += m_1->mat_data[i][k] * m_2->mat_data[k][j];
-            }
-        }
-    }
+    multiply_matrix_rows(m_1, m_2, result_matrix, 0, result_matrix->rows);
     
     print_matrix(result_matrix);
     
