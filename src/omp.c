@@ -30,14 +30,14 @@ int main(int argc, char **argv)
         result_matrix->mat_data[i]=calloc(result_matrix->cols, sizeof(double));
 
     // calculate the result matrix with omp (use pragma)
-    
-    #pragma omp parallel for
-    for (int i = 0; i < result_matrix->rows; i++) {
-        for (int j = 0; j < result_matrix->cols; j++) {
-            for (int k = 0; k < m_1->cols; k++) {
-                result_matrix->mat_data[i][j] += m_1->mat_data[i][k] * m_2->mat_data[k][j];
-            }
-        }
+    #pragma omp parallel
+    {
+        int tid = omp_get_thread_num();
+        int nthreads = omp_get_num_threads();
+        unsigned int total = result_matrix->rows;
+        unsigned int start = (unsigned int)(((unsigned long long)tid * total) / (unsigned long long)nthreads);
+        unsigned int end = (unsigned int)(((unsigned long long)(tid + 1) * total) / (unsigned long long)nthreads);
+        multiply_matrix_rows(m_1, m_2, result_matrix, start, end);
     }
     
     print_matrix(result_matrix);
